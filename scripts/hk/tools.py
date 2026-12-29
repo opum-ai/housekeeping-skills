@@ -3,7 +3,8 @@
 This is the only place in the engine that knows the 1.0 and pre-1.0 names. The folder wins
 over what is installed:
 
-* 1.0 folder (``.opum/tasks``, ``.opum/context``), alone or beside the old one: the 1.0 command.
+* 1.0 folder (``.opum/tasks``, ``.opum/context``): the 1.0 command.
+* both folders: the 1.0 folder wins, but 1.0 writes nothing while the old one is still there.
 * only the old folder (``.quest``, ``.lore``): the old command if installed, else the 1.0
   command for reading only (1.0 refuses to write there; ``migrate`` moves the folder).
 * neither: there is nothing to run; name the command that starts one.
@@ -37,9 +38,13 @@ def resolve(root: str, kind: str) -> Dict[str, Optional[object]]:
         return {"layout": layout, "command": command, "write": write, "hint": hint}
 
     if os.path.isdir(os.path.join(root, t["folder"])):
-        if have(new):
-            return result("1.0", new, True)
-        return result("1.0", None, False, f"{new} is not installed: {add}")
+        if not have(new):
+            return result("1.0", None, False, f"{new} is not installed: {add}")
+        if os.path.isdir(os.path.join(root, t["old_folder"])):
+            return result("1.0", new, False,
+                          f"read only: {t['old_folder']}/ is still beside {t['folder']}/, and {new} writes nothing "
+                          f"until it is renamed or removed (its refusal of a write says how)")
+        return result("1.0", new, True)
     if os.path.isdir(os.path.join(root, t["old_folder"])):
         if have(old):
             return result("old", old, True)

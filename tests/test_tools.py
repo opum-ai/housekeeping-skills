@@ -24,11 +24,18 @@ def setup(monkeypatch, tmp_path, folders, installed):
     return str(root)
 
 
-@pytest.mark.parametrize("both", [False, True], ids=["1.0 only", "both folders"])
-def test_the_1_0_folder_wins(monkeypatch, tmp_path, kind, both):
-    new, old, folder, old_folder = NAMES[kind]
-    root = setup(monkeypatch, tmp_path, [folder] + ([old_folder] if both else []), {new, old})
+def test_the_1_0_folder(monkeypatch, tmp_path, kind):
+    new, old, folder, _ = NAMES[kind]
+    root = setup(monkeypatch, tmp_path, [folder], {new, old})
     assert tools.resolve(root, kind) == {"layout": "1.0", "command": new, "write": True, "hint": None}
+
+
+def test_both_folders_read_the_1_0_one_and_write_nothing(monkeypatch, tmp_path, kind):
+    new, old, folder, old_folder = NAMES[kind]
+    root = setup(monkeypatch, tmp_path, [folder, old_folder], {new, old})
+    r = tools.resolve(root, kind)
+    assert (r["layout"], r["command"], r["write"]) == ("1.0", new, False)
+    assert f"{old_folder}/" in r["hint"]
 
 
 def test_old_folder_uses_the_old_command(monkeypatch, tmp_path, kind):
