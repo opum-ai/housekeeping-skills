@@ -20,6 +20,8 @@ PROTECTED_PATH_GLOBS = [
     "id_rsa*",
     "id_ed25519*",
     "id_ecdsa*",
+    ".opum",
+    ".opum/*",
     ".quest",
     ".quest/*",
     ".lore",

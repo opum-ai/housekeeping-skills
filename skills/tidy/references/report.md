@@ -9,7 +9,7 @@ needs them.
 
 **Recorded**
 - HS-4: progress note; criteria 1-3 checked (evidence: CI run 123456, `pytest` 48 passed); completed with a final summary citing PR #42 and run 123456
-- lore sync rewrote docs/stories/tidy.md (task rollup); lore check exit 0
+- opum-context sync rewrote docs/stories/tidy.md (task rollup); opum-context check exit 0
 
 **Landed**
 - 3 commits on feat/HS-4-tidy-skill, pushed; PR #42 squash-merged into dev
@@ -50,14 +50,14 @@ and put the full record in the PR body:
 | .idea/ | accepted: local IDE config, ignored by git |
 | node_modules/ (1.1 GB) | removed: regenerable (npm ci) |
 | task HS-4 | landed: completed with a final summary citing PR #42, CI run 123456 |
-| docs/stories/tidy-orchestrator-skill.md | kept: rollup synced; lore check exit 0 |
+| docs/stories/tidy-orchestrator-skill.md | kept: rollup synced; opum-context check exit 0 |
 
 Final-state checks:
 | command | exit |
 |---|---|
 | hk disposition --level immaculate --scope repo | 0 |
 | npm ci && npm run build && npm test | 0 |
-| lore check | 0 |
+| opum-context check | 0 |
 ```
 
 State facts only. An absent signal is not a passing one. "No checks configured" and

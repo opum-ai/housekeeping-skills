@@ -10,7 +10,7 @@ classifies every candidate by evidence, shows a plan, and removes through the `h
 engine. The engine:
 - moves files to the trash by default;
 - re-checks every file before touching it;
-- refuses tracked files, `.env*`, keys, `.quest/`, `docs/`, and anything outside the
+- refuses tracked files, `.env*`, keys, `.opum/`, `.quest/`, `docs/`, and anything outside the
   item's allowed root.
 
 Engine: `hk() { python3 "<dir>/../../scripts/hk.py" "$@"; }   # a function: works in bash and zsh`, where `<dir>` is the
@@ -98,7 +98,7 @@ immaculate when nothing is unaccounted for, even if plenty remains on disk.
 
 - Remove a tracked file. That is a code change: commit the deletion.
 - Remove anything under another repository's checkout.
-- Remove `.git/`, `.quest/`, `.lore/`, `docs/`, `.env*`, keys, or `.pi/`, whatever it
+- Remove `.git/`, `.opum/`, `.quest/`, `.lore/`, `docs/`, `.env*`, keys, or `.pi/`, whatever it
   looks like.
 - Delete the current session's scratchpad. It may hold outputs the user still wants to
   see.

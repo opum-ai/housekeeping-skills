@@ -51,7 +51,7 @@ The Skill tool printed `Base directory for this skill: <dir>`. The engine is
 
 ```bash
 hk() { python3 "<dir>/../../scripts/hk.py" "$@"; }   # a function: works in bash and zsh
-hk doctor            # which tools (gh, docker, quest, lore, trash) are available here
+hk doctor            # which tools (gh, docker, opum-tasks, opum-context, trash) are available here
 ```
 
 `hk apply` acts on the user's behalf, so **their Claude Code permission rules bind it
@@ -220,7 +220,7 @@ An Immaculate pass also includes the **disposition record**.
 - **Touch the protected set:**
   - trunk and release branches, and the checked-out branch;
   - `retain/`, `preserve/`, and `archive/` branches;
-  - tracked files, `.env*`, keys, `.quest/`, `docs/`, and `.lore/`;
+  - tracked files, `.env*`, keys, `.opum/`, `.quest/`, `docs/`, and `.lore/`;
   - the self-hosted CI runner `opum-runner` and its image;
   - the current session's own transcript and scratchpad.
 - **Remove what the user said to keep.** Add it to `[protect]` in `.housekeeping.toml` so
@@ -228,7 +228,7 @@ An Immaculate pass also includes the **disposition record**.
 
 ## When things are missing
 
-- **No quest or lore:** record in whatever tracker the repo uses, or say none was found.
+- **No tracker or docs bundle:** record in whatever tracker the repo uses, or say none was found.
 - **No remote:** containment is proven against local branches only. Say so.
 - **No Docker daemon, no `gh`, or no trash tool:** `hk` notes it and adjusts. Without a
   trash tool, removals are permanent, so trash items are raised a class. Pass the note on.

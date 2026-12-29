@@ -30,7 +30,7 @@ SCOPES = ["session", "repo", "machine"]
 CLASSES = ["S0", "S1", "S2", "S3"]
 PROVENANCE = ("ledger", "attributed", "unknown")
 
-# Exit codes shared with quest and lore so callers branch the same way everywhere.
+# Exit codes shared with opum-tasks and opum-context so callers branch the same way everywhere.
 EXIT_OK = 0
 EXIT_USAGE = 2
 EXIT_NOT_FOUND = 3

@@ -83,7 +83,8 @@ delete, so a trash item's base class rises from S1 to S2.
 - **Branches:** trunk, release, and `main`/`master`/`dev`; the checked-out branch; any
   branch checked out in a dirty or locked worktree; `retain/*`, `preserve/*`, and
   `archive/*`, plus `[protect] branches`.
-- **Paths:** tracked files, `.git/`, `.env*`, `*.pem`, `*.key`, `id_*`, `.quest/`,
+- **Paths:** tracked files, `.git/`, `.env*`, `*.pem`, `*.key`, `id_*`, `.opum/`,
+  `.quest/`,
   `.lore/`, `docs/`, `.pi/`, `.housekeeping.toml`, plus `[protect] paths` and
   `[immaculate] keep`.
 - **Runtime:**

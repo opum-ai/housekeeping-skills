@@ -12,10 +12,11 @@ The levels run from saving a recoverable stopping point to an immaculate, fully 
 project. They cover housekeeping only (commits, branches, caches, containers, issue
 statuses, docs, and handoffs), not improving the code itself.
 
-**Status:** v0.1.0. Owned by [Opum AI](https://github.com/opum-ai), MIT licensed. It has
-native support for [quest](https://github.com/opum-ai/quest-cli) (tasks) and
-[lore](https://github.com/opum-ai/lore-cli) (docs), and defers to `opum-sdlc` for branch
-policy when that skill is installed.
+**Status:** v0.1.1. Owned by [Opum AI](https://github.com/opum-ai), MIT licensed. It has
+native support for Opum Tasks (`opum-tasks`) and Opum Context (`opum-context`), and defers to `opum-sdlc` for branch
+policy when that skill is installed. The project's folder picks the command: `.opum/` uses
+those two; a project with only `.quest/` or `.lore/` uses `quest` and `lore` (the names
+before 1.0) if installed, and otherwise is only read, with `migrate` named.
 
 ## Why
 
@@ -80,7 +81,7 @@ recorded as creating is S2, not S1.
 
 The **protected set** is never planned, at any level:
 - trunk and release branches, `retain/*`, `preserve/*`, `archive/*`;
-- `.env*`, keys, tracked files, `.quest/`, `.lore/`, `docs/`;
+- `.env*`, keys, tracked files, `.opum/`, `.quest/`, `.lore/`, `docs/`;
 - the self-hosted CI runner;
 - the current session's scratchpad.
 
@@ -97,7 +98,7 @@ only on a containment proof:
 | Skill | Role |
 |---|---|
 | **`tidy`** | The orchestrator, also run by `/clean`. Picks the level and scope from context ("save where we are" → Minimal, "wrap up for today" → Light, "tidy up" or "PR merged" → Standard, "deep clean" → Deep, "leave it immaculate" → Immaculate). Runs the phases in order, gates by class, and writes the report; at Immaculate, it also writes the disposition record. |
-| **`session-sync`** | Record. Quest progress notes, criteria checked only with evidence, `quest task complete` with a final summary citing the PR and CI run, follow-up tasks, `lore sync`/`check`, and two-way spec-drift reconciliation (fix the code, amend the spec, or record a deviation). |
+| **`session-sync`** | Record. Tracker progress notes, criteria checked only with evidence, `opum-tasks task complete` with a final summary citing the PR and CI run, follow-up tasks, `opum-context sync`/`check`, and two-way spec-drift reconciliation (fix the code, amend the spec, or record a deviation). |
 | **`git-hygiene`** | Land and prune. Logical commits (no junk, no secrets), push, PR, merge, and promote (per `opum-sdlc`, or a generic flow); landed-branch, worktree, stash, and ref pruning through the engine. |
 | **`workspace-clean`** | Agent junk, `$TMPDIR` leaks (and their cause), build and dependency outputs, scratchpads, and Immaculate dispositions for leftovers. Never `git clean -X`. |
 | **`runtime-clean`** | Dev servers and orphaned processes the repo owns; this project's containers, images, networks, and volumes; build cache. Never the CI runner or someone's live terminal. |
@@ -108,7 +109,7 @@ only on a containment proof:
 `scripts/hk.py` is stdlib-only Python 3.9+.
 
 ```text
-hk status              landing state: branch, trunk, ahead/behind, quest In Progress (+scope), lore check, open PRs
+hk status              landing state: branch, trunk, ahead/behind, tasks In Progress (+scope), docs check, open PRs
 hk inventory           everything found up to a level, classified (read-only)
 hk plan --level standard --scope repo   a reviewable plan: items by class, findings, notes
 hk disposition --level immaculate       every in-scope item and its disposition; exit 0 = nothing unaccounted
@@ -116,7 +117,7 @@ hk apply <plan>        executes exactly the plan: re-checks fingerprints (drift 
                        --approve-s2, S3 needs --confirm <id>; trash by default; journals every action
 hk undo <journal>      reverses S1 actions (branches, stashes, worktrees, trashed files, stopped containers)
 hk ledger add|show     the provenance ledger
-hk doctor              which tools are available (git, gh, docker, quest, lore, claude, trash)
+hk doctor              which tools are available (git, gh, docker, opum-tasks, opum-context, claude, trash)
 ```
 
 Every command takes `--json` and returns the `{schemaVersion, kind, data}` envelope.

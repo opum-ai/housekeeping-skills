@@ -21,7 +21,7 @@ from .util import have, match_any, parse_etime, run
 
 DEV_PROC = re.compile(
     r"(^|/)(node|bun|deno|npm|npx|pnpm|yarn|python[0-9.]*|uvicorn|gunicorn|flask|vite|next|nuxt|webpack|"
-    r"esbuild|tsx|ts-node|nodemon|ruby|rails|puma|air|java|gradle|mvn|cargo|quest|lore|http-server|serve|jupyter[-a-z]*)$"
+    r"esbuild|tsx|ts-node|nodemon|ruby|rails|puma|air|java|gradle|mvn|cargo|opum-tasks|opum-context|quest|lore|http-server|serve|jupyter[-a-z]*)$"
 )
 NEVER_KILL = [
     "*pm2*", "*PM2*", "*hermes*", "*Runner.Listener*", "*actions-runner*", "*opum-runner*",

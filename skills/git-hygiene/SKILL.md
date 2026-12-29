@@ -70,8 +70,8 @@ Push it. From **Light** up, commit in logical units, as described below.
 4. **Message**: follow the repo's convention (read `git log --oneline -20`). Put the task
    id in the subject when the repo does (`HS-4: ...` or `feat(tidy): ... (HS-4)`). Add the
    attribution trailer the session instructions specify.
-5. **Tracker and docs travel with the code.** In quest/lore repos, commit the `.quest/`
-   change and the `lore sync` output in the same commit as the change that caused them
+5. **Tracker and docs travel with the code.** In repos with Opum Tasks and Opum Context, commit the `.opum/tasks/` (before 1.0: `.quest/`)
+   change and the `opum-context sync` output in the same commit as the change that caused them
    (the session-sync skill produces them).
 
 ### Push
@@ -150,9 +150,9 @@ Read the plan before applying it:
 Apply with `hk apply <plan> [--confirm <ids>]`. Anything whose tip moved since planning is
 skipped as drift. Report it; don't force it.
 
-**Stale "In Progress" / open-work check (Standard).** In quest repos, the tracker listing only
+**Stale "In Progress" / open-work check (Standard).** In repos with a tracker, the tracker listing only
 sees the checked-out branch. Before reporting that nothing is open:
-- read the `scope` key of `quest task list --status "In Progress" --json`;
+- read the `scope` key of `opum-tasks task list --status "In Progress" --json` (`quest` in a `.quest/`-only repo);
 - cross-check `gh pr list --state open`.
 
 `git branch --no-merged` is useless in a squash-merging repo: every landed branch looks

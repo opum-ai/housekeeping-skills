@@ -13,6 +13,7 @@ from . import harness as harnessmod
 from . import ledger as ledgermod
 from . import plan as planmod
 from . import runtime as runtimemod
+from . import tools as toolsmod
 from .git import Repo, collect as collect_git, status as git_status
 from .model import (CLASSES, EXIT_FINDINGS, EXIT_NOT_FOUND, EXIT_OK, EXIT_USAGE, LEVEL_NAMES, LEVELS, SCOPES, Item,
                     envelope, human_size, level_index, normalize_level, scope_index)
@@ -179,24 +180,28 @@ def cmd_undo(a) -> int:
 
 
 def _quest_state(root: str) -> dict:
-    if not have("quest") or not os.path.isdir(os.path.join(root, ".quest")):
-        return {"available": False}
-    code, out, _ = run(["quest", "task", "list", "--status", "In Progress", "--json"], cwd=root)
+    """In Progress tasks. The "quest" key of hk status is kept for its readers, whatever command ran."""
+    tool = toolsmod.resolve(root, "tasks")
+    if not tool["command"]:
+        return {"available": False, **tool}
+    code, out, _ = run([tool["command"], "task", "list", "--status", "In Progress", "--json"], cwd=root)
     try:
         data = json.loads(out)
     except json.JSONDecodeError:
-        return {"available": True, "error": f"exit {code}"}
+        return {"available": True, **tool, "error": f"exit {code}"}
     rows = data.get("data")
     tasks = rows if isinstance(rows, list) else (rows or {}).get("tasks", [])
-    return {"available": True, "in_progress": [{"id": t.get("id"), "title": t.get("title")} for t in tasks],
+    return {"available": True, **tool, "in_progress": [{"id": t.get("id"), "title": t.get("title")} for t in tasks],
             "scope": data.get("scope") or (rows or {}).get("scope") if isinstance(rows, dict) else data.get("scope")}
 
 
 def _lore_state(root: str) -> dict:
-    if not have("lore") or not os.path.isdir(os.path.join(root, ".lore")):
-        return {"available": False}
-    code, _, _ = run(["lore", "check", "--json"], cwd=root, timeout=120)
-    return {"available": True, "check_exit": code}
+    """The docs check, under the "lore" key for the same reason."""
+    tool = toolsmod.resolve(root, "context")
+    if not tool["command"]:
+        return {"available": False, **tool}
+    code, _, _ = run([tool["command"], "check", "--json"], cwd=root, timeout=120)
+    return {"available": True, **tool, "check_exit": code}
 
 
 def _open_prs(root: str) -> dict:
@@ -222,11 +227,18 @@ def cmd_status(a) -> int:
               f"ahead {g['ahead']}, uncommitted {g['uncommitted']}")
         for f in g["findings"]:
             print(f"finding: {f}")
-        q = data["quest"]
+        q, d = data["quest"], data["lore"]
         if q.get("available"):
-            print(f"quest In Progress: {[t['id'] for t in q.get('in_progress', [])]}  scope={q.get('scope')}")
-        if data["lore"].get("available"):
-            print(f"lore check exit {data['lore']['check_exit']}")
+            if "error" in q:
+                print(f"tasks ({q['command']}): could not read the task list, {q['error']}")
+            else:
+                print(f"tasks ({q['command']}) In Progress: {[t['id'] for t in q['in_progress']]}  scope={q.get('scope')}")
+        if q.get("hint"):
+            print(f"tasks: {q['hint']}")
+        if d.get("available"):
+            print(f"docs check ({d['command']}) exit {d['check_exit']}")
+        if d.get("hint"):
+            print(f"docs: {d['hint']}")
         if data["prs"].get("available"):
             print(f"open PRs: {[p['number'] for p in data['prs']['open']]}")
     return EXIT_OK
@@ -293,7 +305,7 @@ def cmd_disposition(a) -> int:
 
 
 def cmd_doctor(a) -> int:
-    tools = {t: have(t) for t in ("git", "gh", "docker", "quest", "lore", "claude", "lsof")}
+    tools = {t: have(t) for t in ("git", "gh", "docker", "opum", "opum-tasks", "opum-context", "quest", "lore", "claude", "lsof")}
     data = {"python": sys.version.split()[0], "tools": tools, "trash": trash_available(),
             "git_merge_tree": run(["git", "merge-tree", "-h"])[0] in (0, 129) and "write-tree" in run(["git", "merge-tree", "-h"])[1] + run(["git", "merge-tree", "-h"])[2]}
     print(envelope("hk.doctor", data) if a.json else "\n".join(f"{k}: {v}" for k, v in data.items()))
