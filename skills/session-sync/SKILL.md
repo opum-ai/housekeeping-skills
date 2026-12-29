@@ -24,7 +24,11 @@ and for docs separately. `hk status` prints the choice:
 | `.opum/tasks/`, `.opum/context/` | `opum-tasks`, `opum-context` |
 | both a 1.0 folder and its old one | the 1.0 folder wins: `opum-tasks`, `opum-context`. They read but **write nothing** until the old folder is renamed or removed; say so, and leave that to the user (the refusal of a write lists the steps) |
 | only `.quest/`, `.lore/` (the layout before 1.0) | `quest`, `lore` (the same tools' old names) if installed. Otherwise `opum-tasks`, `opum-context` **for reading only**: 1.0 refuses to write there. Name `opum-tasks migrate` and `opum-context migrate`; migrating is the user's decision |
-| neither | say the project has no tracker (or no docs bundle) and that `opum-tasks init` (`opum-context init`) starts one. Until then: GitHub issues if there is a remote and `gh` (comment only when the user asks), else notes in the PR body or a handoff |
+| neither | say the project has no tracker (or no docs bundle) and that `opum-tasks init` (`opum-context init`) starts one; starting one is the user's decision. Until then: GitHub issues if there is a remote and `gh` (comment only when the user asks), else notes in the PR body or a handoff |
+
+A write refused with exit 6 that names `migrate` means the 1.0 commands are installed under
+the old name (the current `@opum-ai/quest` and `@opum-ai/lore` packages do that). Nothing
+was saved: report it, and ask the person before migrating.
 
 If the command the row calls for is not installed, say which one, and that `opum add tasks`
 or `opum add context` installs it.

@@ -33,6 +33,9 @@ def resolve(root: str, kind: str) -> Dict[str, Optional[object]]:
     t = TOOLS[kind]
     new, old = t["command"], t["old_command"]
     add = f"add it with `opum add {kind}`"
+    # Moving or starting a project's records is a person's call, never a step to just run.
+    ask = "is the user's decision; ask first"
+    migrate = f"moving it to 1.0 (`{new} migrate`) {ask}"
 
     def result(layout, command, write, hint=None):
         return {"layout": layout, "command": command, "write": write, "hint": hint}
@@ -43,15 +46,15 @@ def resolve(root: str, kind: str) -> Dict[str, Optional[object]]:
         if os.path.isdir(os.path.join(root, t["old_folder"])):
             return result("1.0", new, False,
                           f"read only: {t['old_folder']}/ is still beside {t['folder']}/, and {new} writes nothing "
-                          f"until it is renamed or removed (its refusal of a write says how)")
+                          f"until it is renamed or removed, which {ask}")
         return result("1.0", new, True)
     if os.path.isdir(os.path.join(root, t["old_folder"])):
         if have(old):
             return result("old", old, True)
         if have(new):
             return result("old", new, False,
-                          f"read only: {old} is not installed, and {new} does not write to {t['old_folder']}/. "
-                          f"Run `{new} migrate` before writing")
-        return result("old", None, False, f"{new} is not installed: {add} (before writing: `{new} migrate`)")
-    start = f"{t['none']}: start one with `{new} init`"
+                          f"read only: {old} is not installed, and {new} does not write to {t['old_folder']}/; "
+                          f"{migrate}")
+        return result("old", None, False, f"{new} is not installed: {add}. It does not write to {t['old_folder']}/; {migrate}")
+    start = f"{t['none']}: starting one (`{new} init`) {ask}"
     return result("none", None, False, start if have(new) else f"{start} ({add})")
