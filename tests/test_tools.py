@@ -4,6 +4,7 @@ import os
 import pytest
 
 from hk import tools
+from hk.runtime import _is_dev
 from hk.util import protected_path
 
 NAMES = {"tasks": ("opum-tasks", "quest", ".opum/tasks", ".quest"),
@@ -73,3 +74,8 @@ def test_a_missing_command_is_named(monkeypatch, tmp_path, kind, layout):
 
 def test_the_1_0_folder_is_never_removed():
     assert protected_path(os.path.join(".opum", "tasks", "workspace.toml"), [])
+
+
+def test_the_process_collector_knows_both_names():
+    for name in ("opum-tasks", "opum-context", "quest", "lore"):
+        assert _is_dev(f"/usr/local/bin/{name} board"), name
