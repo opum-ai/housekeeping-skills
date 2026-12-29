@@ -98,7 +98,7 @@ other. Never go higher or wider than the user asked without asking.
 ### 2. Survey (read-only)
 
 ```bash
-hk status --json                                                   # branch, trunk, ahead/behind, tracker, lore, PRs
+hk status --json                                                   # branch, trunk, ahead/behind, tracker, docs, PRs
 hk plan --level standard --scope repo --chosen-by "PR merged" --json
 ```
 

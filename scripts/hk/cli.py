@@ -349,7 +349,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sp.add_argument("--only")
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(fn=cmd_undo)
-    sp = sub.add_parser("status", help="landing state: git, quest, lore, PRs (read-only)")
+    sp = sub.add_parser("status", help="landing state: git, tasks, docs, PRs (read-only)")
     sp.add_argument("--no-gh", action="store_true")
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(fn=cmd_status)
