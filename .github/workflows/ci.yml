@@ -8,12 +8,17 @@ on:
 jobs:
   pytest:
     name: pytest (${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         # 3.9 is the engine's stated floor (stdlib only); 3.12 is current.
-        python: ['3.9', '3.12']
+        # setup-python has no 3.9 for Ubuntu 26.04, so that job stays on 24.04.
+        include:
+          - python: '3.9'
+            runner: ubuntu-24.04
+          - python: '3.12'
+            runner: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
